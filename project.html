@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopKart - Online Shopping Website</title>
+
+    <style>
+
+        /* BASIC STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f3f6;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #2874f0;
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: yellow;
+        }
+
+        .search-box input {
+            width: 350px;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .header-links a {
+            text-decoration: none;
+            color: white;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        /* NAVIGATION BAR */
+
+        nav {
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 18px;
+            box-shadow: 0 2px 5px #ccc;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2874f0;
+        }
+
+        /* HERO BANNER */
+
+        .banner {
+            margin: 20px;
+            min-height: 320px;
+            background: linear-gradient(120deg, #dce9ff, #a9c6ff);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .banner-content h1 {
+            font-size: 45px;
+            color: #172b55;
+            margin-bottom: 15px;
+        }
+
+        .banner-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background-color: #2874f0;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .shop-btn:hover {
+            background-color: #174db0;
+        }
+
+        .banner-image {
+            font-size: 130px;
+        }
+
+        /* CATEGORY SECTION */
+
+        .category-section {
+            background-color: white;
+            margin: 20px;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .category-section h2 {
+            margin-bottom: 25px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category {
+            text-align: center;
+        }
+
+        .category-icon {
+            background-color: #eef3ff;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            margin: auto auto 12px;
+        }
+
+        .category:hover .category-icon {
+            background-color: #d5e2ff;
+        }
+
+        .category p {
+            font-weight: bold;
+        }
+
+        /* PRODUCT SECTION */
+
+        .product-section {
+            background-color: white;
+            margin: 20px;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .product-section h2 {
+            margin-bottom: 25px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 5px 15px #bbb;
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 170px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f7f8fa;
+            font-size: 75px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .product-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: green;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .old-price {
+            color: gray;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+
+        .discount {
+            color: green;
+            font-size: 13px;
+            margin: 10px;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background-color: #ff9f00;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .buy-btn:hover {
+            background-color: #e68a00;
+        }
+
+        /* SPECIAL OFFER */
+
+        .offer-section {
+            margin: 20px;
+            padding: 50px 20px;
+            background-color: #2874f0;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .offer-section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .offer-section p {
+            font-size: 18px;
+        }
+
+        /* EXTRA INFORMATION */
+
+        .features {
+            background-color: white;
+            margin: 20px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-radius: 8px;
+        }
+
+        .feature h3 {
+            margin: 10px;
+            color: #2874f0;
+        }
+
+        .feature p {
+            color: gray;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #172337;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin: 10px;
+            color: #ccc;
+        }
+
+        .footer-links {
+            margin: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        .footer-links a:hover {
+            color: yellow;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .search-box input {
+                width: 250px;
+            }
+
+            .banner-content h1 {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                justify-content: center;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .header-links {
+                padding: 10px;
+            }
+
+            nav {
+                gap: 20px;
+            }
+
+            .banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .banner-content h1 {
+                font-size: 32px;
+            }
+
+            .banner-image {
+                font-size: 85px;
+                margin-top: 20px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .category-section,
+            .product-section {
+                margin: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER SECTION -->
+
+    <header>
+
+        <div class="logo">
+            Shop<span>Kart</span>
+        </div>
+
+        <div class="search-box">
+            <input type="text"
+            placeholder="Search for products, brands and more">
+        </div>
+
+        <div class="header-links">
+            <a href="#">Login</a>
+            <a href="#">My Orders</a>
+            <a href="#">🛒 Cart</a>
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#categories">Categories</a>
+
+        <a href="#products">Products</a>
+
+        <a href="#offers">Offers</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- MAIN BANNER -->
+
+    <section class="banner">
+
+        <div class="banner-content">
+
+            <h1>Big Shopping Days!</h1>
+
+            <p>
+                Discover amazing products
+                at unbelievable prices.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                Shop Now
+            </a>
+
+        </div>
+
+        <div class="banner-image">
+            🛍️
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES SECTION -->
+
+    <section class="category-section" id="categories">
+
+        <h2>Shop By Categories</h2>
+
+        <div class="categories">
+
+            <div class="category">
+
+                <div class="category-icon">📱</div>
+
+                <p>Mobiles</p>
+
+            </div>
+
+
+            <div class="category">
+
+                <div class="category-icon">👕</div>
+
+                <p>Fashion</p>
+
+            </div>
+
+
+            <div class="category">
+
+                <div class="category-icon">💻</div>
+
+                <p>Laptops</p>
+
+            </div>
+
+
+            <div class="category">
+
+                <div class="category-icon">🏠</div>
+
+                <p>Home</p>
+
+            </div>
+
+
+            <div class="category">
+
+                <div class="category-icon">⌚</div>
+
+                <p>Watches</p>
+
+            </div>
+
+
+            <div class="category">
+
+                <div class="category-icon">📚</div>
+
+                <p>Books</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS SECTION -->
+
+    <section class="product-section" id="products">
+
+        <h2>Popular Products</h2>
+
+        <div class="products">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+
+                <div class="product-image">📱</div>
+
+                <h3>Smartphone</h3>
+
+                <div class="rating">⭐ 4.5/5</div>
+
+                <div class="price">₹14,999</div>
+
+                <div class="old-price">₹19,999</div>
+
+                <div class="discount">25% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card">
+
+                <div class="product-image">💻</div>
+
+                <h3>Laptop</h3>
+
+                <div class="rating">⭐ 4.6/5</div>
+
+                <div class="price">₹45,999</div>
+
+                <div class="old-price">₹55,999</div>
+
+                <div class="discount">18% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card">
+
+                <div class="product-image">🎧</div>
+
+                <h3>Wireless Headphones</h3>
+
+                <div class="rating">⭐ 4.4/5</div>
+
+                <div class="price">₹1,499</div>
+
+                <div class="old-price">₹2,499</div>
+
+                <div class="discount">40% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product-card">
+
+                <div class="product-image">⌚</div>
+
+                <h3>Smart Watch</h3>
+
+                <div class="rating">⭐ 4.3/5</div>
+
+                <div class="price">₹2,199</div>
+
+                <div class="old-price">₹3,499</div>
+
+                <div class="discount">37% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div class="product-card">
+
+                <div class="product-image">👟</div>
+
+                <h3>Sports Shoes</h3>
+
+                <div class="rating">⭐ 4.5/5</div>
+
+                <div class="price">₹1,299</div>
+
+                <div class="old-price">₹1,999</div>
+
+                <div class="discount">35% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+
+            <div class="product-card">
+
+                <div class="product-image">🎒</div>
+
+                <h3>School Backpack</h3>
+
+                <div class="rating">⭐ 4.2/5</div>
+
+                <div class="price">₹899</div>
+
+                <div class="old-price">₹1,399</div>
+
+                <div class="discount">36% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 7 -->
+
+            <div class="product-card">
+
+                <div class="product-image">📷</div>
+
+                <h3>Digital Camera</h3>
+
+                <div class="rating">⭐ 4.7/5</div>
+
+                <div class="price">₹25,999</div>
+
+                <div class="old-price">₹30,999</div>
+
+                <div class="discount">16% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+
+            <!-- PRODUCT 8 -->
+
+            <div class="product-card">
+
+                <div class="product-image">🪑</div>
+
+                <h3>Study Chair</h3>
+
+                <div class="rating">⭐ 4.3/5</div>
+
+                <div class="price">₹3,499</div>
+
+                <div class="old-price">₹4,999</div>
+
+                <div class="discount">30% Off</div>
+
+                <a href="#contact" class="buy-btn">Buy Now</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SPECIAL OFFER SECTION -->
+
+    <section class="offer-section" id="offers">
+
+        <h2>Special Festival Sale!</h2>
+
+        <p>
+            Get up to 50% discount
+            on selected products.
+        </p>
+
+    </section>
+
+
+    <!-- WEBSITE FEATURES -->
+
+    <section class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">🚚</div>
+
+            <h3>Free Delivery</h3>
+
+            <p>Free delivery on selected orders.</p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🔒</div>
+
+            <h3>Secure Payment</h3>
+
+            <p>Safe and secure shopping experience.</p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">↩️</div>
+
+            <h3>Easy Returns</h3>
+
+            <p>Simple return policy for customers.</p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">💬</div>
+
+            <h3>Customer Support</h3>
+
+            <p>We are always here to help you.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER SECTION -->
+
+    <footer id="contact">
+
+        <h2>ShopKart</h2>
+
+        <p>
+            Your one-stop destination
+            for online shopping.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#">About Us</a>
+
+            <a href="#">Privacy Policy</a>
+
+            <a href="#">Terms & Conditions</a>
+
+            <a href="#">Contact Us</a>
+
+        </div>
+
+        <p>
+            © 2026 ShopKart. All Rights Reserved.
+        </p>
+
+        <p>
+            Created as a Student Web Development Project.
+        </p>
+
+    </footer>
+
+</body>
+</html>
